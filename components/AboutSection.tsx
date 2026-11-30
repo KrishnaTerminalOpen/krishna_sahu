@@ -9,7 +9,7 @@ export function AboutSection() {
   const { about, personal } = PORTFOLIO_CONTENT;
 
   return (
-    <section id="about" className="py-20 border-b border-border scroll-mt-20">
+    <section id="about" className="pt-8 sm:pt-10 pb-20 border-b border-border scroll-mt-20">
       <SectionHeader
         number={about.sectionNumber}
         title={about.sectionTitle}
