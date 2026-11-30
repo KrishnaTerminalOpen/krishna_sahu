@@ -13,6 +13,7 @@ export function AboutSection() {
       <SectionHeader
         title={about.sectionTitle}
         labelClassName="text-lg sm:text-xl"
+        className="mb-4 pb-2.5"
       />
 
       {/* Editorial Lead Paragraph with inline highlighted role */}
