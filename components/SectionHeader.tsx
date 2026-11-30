@@ -1,7 +1,7 @@
 import React from 'react';
 
 interface SectionHeaderProps {
-  number: string;
+  number?: string;
   title: string;
   heading?: string;
   description?: string;
@@ -18,8 +18,12 @@ export function SectionHeader({
   return (
     <div className="mb-8 border-b border-border pb-4">
       <div className={`flex items-center gap-2 font-mono uppercase tracking-widest text-accent ${labelClassName}`}>
-        <span>{number}</span>
-        <span className="text-border">/</span>
+        {number && (
+          <>
+            <span>{number}</span>
+            <span className="text-border">/</span>
+          </>
+        )}
         <span>{title}</span>
       </div>
       {heading && (
