@@ -17,7 +17,7 @@ export function AboutSection() {
       />
 
       {/* Editorial Lead Paragraph with inline highlighted role */}
-      <p className="font-serif text-xl sm:text-2xl text-foreground/90 font-light leading-relaxed max-w-3xl mb-10">
+      <p className="font-serif text-lg sm:text-xl text-foreground/90 font-light leading-relaxed max-w-3xl mb-10">
         {about.leadPrefix}
         <span className="text-accent">{personal.role}</span>, {about.lead}
       </p>
