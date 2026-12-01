@@ -76,6 +76,9 @@ export function CustomCursor() {
         innerEl.style.width = `${currentInnerSize}px`;
         innerEl.style.height = `${currentInnerSize}px`;
         innerEl.style.borderColor = mouse.hovered ? 'var(--accent)' : 'var(--foreground)';
+        innerEl.style.boxShadow = mouse.hovered
+          ? '0 0 14px 4px var(--accent-muted), 0 0 6px 2px var(--accent-muted)'
+          : 'none';
       }
 
       rafId = requestAnimationFrame(tick);
@@ -113,7 +116,7 @@ export function CustomCursor() {
         {/* Single minimal cursor circle */}
         <div
           ref={innerCircleRef}
-          className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] transition-colors duration-200"
+          className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] transition-[border-color,box-shadow] duration-200"
           style={{
             width: 14,
             height: 14,
