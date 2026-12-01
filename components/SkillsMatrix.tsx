@@ -14,7 +14,7 @@ export function SkillsMatrix() {
     : skills.items.filter((item) => item.category === activeCategory);
 
   return (
-    <section id="skills" className="pt-8 sm:pt-10 pb-20 border-b border-border scroll-mt-20">
+    <section id="skills" className="pt-14 sm:pt-16 pb-20 border-b border-border scroll-mt-20">
       <SectionHeader
         number={skills.sectionNumber}
         title={skills.sectionTitle}
@@ -30,11 +30,10 @@ export function SkillsMatrix() {
               key={cat}
               type="button"
               onClick={() => setActiveCategory(cat)}
-              className={`px-3 py-1 rounded-md font-mono text-xs transition-colors ${
-                isActive
-                  ? 'bg-foreground text-background font-medium'
-                  : 'text-muted hover:text-foreground'
-              }`}
+              className={`px-3 py-1 rounded-md font-mono text-xs transition-colors ${isActive
+                ? 'bg-foreground text-background font-medium'
+                : 'text-muted hover:text-foreground'
+                }`}
             >
               {cat}
             </button>
