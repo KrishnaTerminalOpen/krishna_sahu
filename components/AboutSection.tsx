@@ -14,6 +14,7 @@ export function AboutSection() {
         number={about.sectionNumber}
         title={about.sectionTitle}
         labelClassName="text-lg sm:text-xl"
+        labelColorClassName="text-foreground dark:text-white"
         className="mb-4 pb-2.5"
       />
 

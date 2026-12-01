@@ -6,6 +6,7 @@ interface SectionHeaderProps {
   heading?: string;
   description?: string;
   labelClassName?: string;
+  labelColorClassName?: string;
   className?: string;
 }
 
@@ -15,11 +16,12 @@ export function SectionHeader({
   heading,
   description,
   labelClassName = 'text-xs',
+  labelColorClassName = 'text-accent',
   className = 'mb-8 pb-4',
 }: SectionHeaderProps) {
   return (
     <div className={`border-b border-border ${className}`}>
-      <div className={`flex items-center gap-2 font-mono uppercase tracking-widest text-accent ${labelClassName}`}>
+      <div className={`flex items-center gap-2 font-mono uppercase tracking-widest ${labelColorClassName} ${labelClassName}`}>
         {number && (
           <>
             <span>{number}</span>
