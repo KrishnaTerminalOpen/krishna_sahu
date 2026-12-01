@@ -17,8 +17,8 @@ export function SectionHeader({
   heading,
   description,
   labelClassName = 'text-xs',
-  labelColorClassName = 'text-accent',
-  separatorClassName = 'text-border',
+  labelColorClassName = 'text-foreground dark:text-[#FFFFFF]',
+  separatorClassName = 'text-inherit',
   className = 'mb-8 pb-4',
 }: SectionHeaderProps) {
   return (
