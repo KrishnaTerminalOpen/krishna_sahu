@@ -18,7 +18,6 @@ export function SkillsMatrix() {
       <SectionHeader
         number={skills.sectionNumber}
         title={skills.sectionTitle}
-        description={skills.description}
         labelClassName="text-lg sm:text-xl"
       />
 
