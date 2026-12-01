@@ -12,12 +12,7 @@ import BorderGlow from './BorderGlow';
 
 export function ProjectsSection() {
   const { projects } = PORTFOLIO_CONTENT;
-  const [activeCategory, setActiveCategory] = useState<string>('All');
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<ProjectItem | null>(null);
-
-  const filteredProjects = activeCategory === 'All'
-    ? projects.sampleProjects
-    : projects.sampleProjects.filter((p) => p.category === activeCategory);
 
   return (
     <section id="projects" className="pt-14 sm:pt-16 pb-24 border-b border-border scroll-mt-20">
@@ -26,33 +21,6 @@ export function ProjectsSection() {
         title={projects.sectionTitle}
         labelClassName="text-lg sm:text-xl"
       />
-
-      {/* Filter Tabs */}
-      <div className="flex flex-wrap items-center gap-2 mb-12 font-mono text-xs">
-        {projects.categories.map((cat) => {
-          const isActive = activeCategory === cat;
-          const count = cat === 'All'
-            ? projects.sampleProjects.length
-            : projects.sampleProjects.filter((p) => p.category === cat).length;
-
-          return (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setActiveCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-full transition-all flex items-center gap-1.5 ${isActive
-                  ? 'bg-foreground text-background font-medium shadow-sm'
-                  : 'text-muted hover:text-foreground bg-surface border border-border/70 hover:border-border'
-                }`}
-            >
-              <span>{cat}</span>
-              <span className={`text-[10px] ${isActive ? 'text-background/70' : 'text-subtle'}`}>
-                {count}
-              </span>
-            </button>
-          );
-        })}
-      </div>
 
       {/* Structured Editorial Engineering Dossiers with ScrollStack */}
       <div className="w-full">
@@ -67,7 +35,7 @@ export function ProjectsSection() {
           blurAmount={0}
           smoothScroll={false}
         >
-          {filteredProjects.map((project, idx) => (
+          {projects.sampleProjects.map((project, idx) => (
             <ScrollStackItem key={project.id} itemClassName="rounded-2xl">
               <BorderGlow
                 borderRadius={16}
@@ -270,12 +238,6 @@ export function ProjectsSection() {
     ))}
         </ScrollStack>
       </div>
-
-      {filteredProjects.length === 0 && (
-        <div className="text-center py-12 text-xs font-mono text-muted">
-          {projects.labels.emptyState}
-        </div>
-      )}
 
       {/* Case Study Deep-Dive Modal */}
       <CaseStudyModal
