@@ -24,7 +24,6 @@ export function ProjectsSection() {
       <SectionHeader
         number={projects.sectionNumber}
         title={projects.sectionTitle}
-        description={projects.description}
         labelClassName="text-lg sm:text-xl"
       />
 
