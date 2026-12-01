@@ -9,7 +9,7 @@ export function AboutSection() {
   const { about, personal } = PORTFOLIO_CONTENT;
 
   return (
-    <section id="about" className="pt-8 sm:pt-10 pb-20 border-b border-border scroll-mt-20">
+    <section id="about" className="pt-8 sm:pt-10 pb-8 sm:pb-10 border-b border-border scroll-mt-20">
       <SectionHeader
         title={about.sectionTitle}
         labelClassName="text-lg sm:text-xl"
@@ -23,7 +23,7 @@ export function AboutSection() {
       </p>
 
       {/* 3 Focused "What that looks like" Pillars */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-8 border-t border-border">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8 pb-2 border-t border-border">
         {about.pillars.map((pillar) => (
           <div key={pillar.title} className="space-y-2">
             <div className="font-mono text-xs text-accent uppercase tracking-wider">

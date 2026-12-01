@@ -14,7 +14,7 @@ export function SkillsMatrix() {
     : skills.items.filter((item) => item.category === activeCategory);
 
   return (
-    <section id="skills" className="py-20 border-b border-border scroll-mt-20">
+    <section id="skills" className="pt-8 sm:pt-10 pb-20 border-b border-border scroll-mt-20">
       <SectionHeader
         number={skills.sectionNumber}
         title={skills.sectionTitle}
