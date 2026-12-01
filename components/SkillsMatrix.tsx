@@ -19,6 +19,8 @@ export function SkillsMatrix() {
         number={skills.sectionNumber}
         title={skills.sectionTitle}
         labelClassName="text-lg sm:text-xl"
+        labelColorClassName="text-foreground dark:text-white"
+        separatorClassName="text-inherit"
       />
 
       {/* Filter Tabs */}
