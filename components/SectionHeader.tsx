@@ -7,6 +7,7 @@ interface SectionHeaderProps {
   description?: string;
   labelClassName?: string;
   labelColorClassName?: string;
+  separatorClassName?: string;
   className?: string;
 }
 
@@ -17,6 +18,7 @@ export function SectionHeader({
   description,
   labelClassName = 'text-xs',
   labelColorClassName = 'text-accent',
+  separatorClassName = 'text-border',
   className = 'mb-8 pb-4',
 }: SectionHeaderProps) {
   return (
@@ -25,7 +27,7 @@ export function SectionHeader({
         {number && (
           <>
             <span>{number}</span>
-            <span className="text-border">/</span>
+            <span className={separatorClassName}>/</span>
           </>
         )}
         <span>{title}</span>
