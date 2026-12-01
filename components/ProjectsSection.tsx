@@ -6,8 +6,6 @@ import { PORTFOLIO_CONTENT, ProjectItem } from '@/data/portfolio';
 import { SectionHeader } from './SectionHeader';
 import { CaseStudyModal } from './CaseStudyModal';
 import { ArrowUpRight, Github, ExternalLink, Sparkles, ArrowRight, Eye } from 'lucide-react';
-import ScrollStack, { ScrollStackItem } from './ScrollStack';
-import BorderGlow from './BorderGlow';
 
 
 export function ProjectsSection() {
@@ -22,36 +20,13 @@ export function ProjectsSection() {
         labelClassName="text-lg sm:text-xl"
       />
 
-      {/* Structured Editorial Engineering Dossiers with ScrollStack */}
-      <div className="w-full">
-        <ScrollStack
-          useWindowScroll={true}
-          itemDistance={90}
-          itemStackDistance={20}
-          stackPosition="12%"
-          itemScale={0.04}
-          baseScale={0.88}
-          dimAmount={0.25}
-          blurAmount={0}
-          smoothScroll={false}
-        >
-          {projects.sampleProjects.map((project, idx) => (
-            <ScrollStackItem key={project.id} itemClassName="rounded-2xl">
-              <BorderGlow
-                borderRadius={16}
-                edgeSensitivity={32}
-                glowRadius={36}
-                glowIntensity={1.2}
-                coneSpread={28}
-                glowColor="38 85 62"
-                backgroundColor="var(--color-surface, #121316)"
-                colors={['#d4924b', '#e6a86c', '#9e622b']}
-                fillOpacity={0.25}
-                className="w-full rounded-2xl"
-              >
-                <article
-                  className="group rounded-2xl border border-border/80 bg-surface/95 backdrop-blur-md p-7 sm:p-9 hover:border-accent/40 transition-all duration-300 shadow-md w-full"
-                >
+      {/* Structured Editorial Engineering Dossiers */}
+      <div className="w-full space-y-8">
+        {projects.sampleProjects.map((project, idx) => (
+          <article
+            key={project.id}
+            className="group rounded-2xl border border-border/80 bg-surface/95 backdrop-blur-md p-7 sm:p-9 hover:border-accent/40 transition-colors duration-200 shadow-md w-full"
+          >
             {/* Top Ribbon */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6 font-mono text-xs">
               <div className="flex items-center gap-2 text-muted">
@@ -233,10 +208,7 @@ export function ProjectsSection() {
               </div>
             </div>
           </article>
-        </BorderGlow>
-      </ScrollStackItem>
-    ))}
-        </ScrollStack>
+        ))}
       </div>
 
       {/* Case Study Deep-Dive Modal */}
