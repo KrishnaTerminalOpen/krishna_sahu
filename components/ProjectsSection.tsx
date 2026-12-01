@@ -26,6 +26,11 @@ export function ProjectsSection() {
         title={projects.sectionTitle}
         description={projects.description}
         labelClassName="text-lg sm:text-xl"
+        labelColorClassName="text-foreground dark:text-white"
+        separatorClassName="text-inherit"
+        labelClassName="text-lg sm:text-xl"
+        labelColorClassName="text-foreground dark:text-white"
+        separatorClassName="text-inherit"
       />
 
       {/* Filter Tabs */}
