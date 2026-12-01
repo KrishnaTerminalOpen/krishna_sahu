@@ -11,6 +11,7 @@ export function AboutSection() {
   return (
     <section id="about" className="pt-8 sm:pt-10 pb-8 sm:pb-10 border-b border-border scroll-mt-20">
       <SectionHeader
+        number={about.sectionNumber}
         title={about.sectionTitle}
         labelClassName="text-lg sm:text-xl"
         className="mb-4 pb-2.5"
