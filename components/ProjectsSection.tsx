@@ -21,14 +21,14 @@ export function ProjectsSection() {
       />
 
       {/* Structured Editorial Engineering Dossiers */}
-      <div className="w-full space-y-8">
+      <div className="w-full space-y-6">
         {projects.sampleProjects.map((project, idx) => (
           <article
             key={project.id}
-            className="group rounded-2xl border border-border/80 bg-surface/95 backdrop-blur-md p-7 sm:p-9 hover:border-accent/40 transition-colors duration-200 shadow-md w-full"
+            className="group rounded-2xl border border-border/80 bg-surface/95 backdrop-blur-md p-5 sm:p-6 hover:border-accent/40 transition-colors duration-200 shadow-md w-full"
           >
             {/* Top Ribbon */}
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-6 font-mono text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4 font-mono text-xs">
               <div className="flex items-center gap-2 text-muted">
                 <span className="text-accent font-semibold tracking-wider">FIG. 0{idx + 1}</span>
                 <span className="text-border">/</span>
@@ -49,9 +49,9 @@ export function ProjectsSection() {
             </div>
 
             {/* Main Content Layout (Architectural Split Dossier) */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Left Column (5 cols): Refined, smaller typography & specs */}
-              <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              {/* Left Column (6 cols): Refined, smaller typography & specs */}
+              <div className="lg:col-span-6 flex flex-col justify-between space-y-3">
                 <div className="space-y-2.5">
                   <h3
                     onClick={() => setSelectedCaseStudy(project)}
@@ -160,8 +160,8 @@ export function ProjectsSection() {
                 )}
               </div>
 
-              {/* Right Column (7 cols): Expanded Large System Viewport */}
-              <div className="lg:col-span-7 w-full">
+              {/* Right Column (6 cols): Compact System Viewport */}
+              <div className="lg:col-span-6 w-full">
                 <div
                   onClick={() => setSelectedCaseStudy(project)}
                   className="relative group/viewport cursor-pointer rounded-xl overflow-hidden border border-border/90 bg-[#0d0e12] shadow-md hover:border-accent/60 transition-all duration-300"
@@ -177,7 +177,7 @@ export function ProjectsSection() {
                   </div>
 
                   {/* High-Resolution System Image Container */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0a0b0e]">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0a0b0e]">
                     {project.imageUrl ? (
                       <Image
                         src={project.imageUrl}
