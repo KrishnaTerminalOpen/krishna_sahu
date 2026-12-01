@@ -20,7 +20,7 @@ export function ProjectsSection() {
     : projects.sampleProjects.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="projects" className="py-24 border-b border-border scroll-mt-20">
+    <section id="projects" className="pt-14 sm:pt-16 pb-24 border-b border-border scroll-mt-20">
       <SectionHeader
         number={projects.sectionNumber}
         title={projects.sectionTitle}
