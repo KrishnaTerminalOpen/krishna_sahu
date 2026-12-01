@@ -2,14 +2,10 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 
-const SATELLITE_COUNT = 5;
-
 export function CustomCursor() {
   const [isEnabled, setIsEnabled] = useState(false);
   const clusterRef = useRef<HTMLDivElement | null>(null);
-  const orbitRingRef = useRef<HTMLDivElement | null>(null);
   const innerCircleRef = useRef<HTMLDivElement | null>(null);
-  const dotRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     // Disable on touch devices and reduced motion
@@ -21,8 +17,6 @@ export function CustomCursor() {
     const mouse = { x: -100, y: -100, visible: false, hovered: false, pressed: false };
     const ringPos = { x: -100, y: -100 };
 
-    let angle = 0;
-    let currentOrbit = 19;
     let currentInnerSize = 14;
     let lastTime = performance.now();
     let rafId = 0;
@@ -63,19 +57,13 @@ export function CustomCursor() {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      // Continuous rotation
-      angle = (angle + dt * 95) % 360;
-
-      // Whole fixed cluster follows cursor slowly like a magnet, keeping its exact circular shape
+      // Single circle follows cursor smoothly like a magnet
       const magnetLerp = 1 - Math.exp(-7.5 * dt);
       ringPos.x += (mouse.x - ringPos.x) * magnetLerp;
       ringPos.y += (mouse.y - ringPos.y) * magnetLerp;
 
       const targetInnerSize = mouse.pressed ? 11 : mouse.hovered ? 18 : 14;
       currentInnerSize += (targetInnerSize - currentInnerSize) * (1 - Math.exp(-14 * dt));
-
-      const targetOrbit = mouse.pressed ? 14 : mouse.hovered ? 24 : 19;
-      currentOrbit += (targetOrbit - currentOrbit) * (1 - Math.exp(-12 * dt));
 
       const clusterEl = clusterRef.current;
       if (clusterEl) {
@@ -88,21 +76,6 @@ export function CustomCursor() {
         innerEl.style.width = `${currentInnerSize}px`;
         innerEl.style.height = `${currentInnerSize}px`;
         innerEl.style.borderColor = mouse.hovered ? 'var(--accent)' : 'var(--foreground)';
-      }
-
-      const orbitRingEl = orbitRingRef.current;
-      if (orbitRingEl) {
-        orbitRingEl.style.transform = `rotate(${angle}deg)`;
-      }
-
-      for (let i = 0; i < SATELLITE_COUNT; i++) {
-        const dotEl = dotRefs.current[i];
-        if (dotEl) {
-          const theta = (i * Math.PI * 2) / SATELLITE_COUNT;
-          const dx = Math.cos(theta) * currentOrbit;
-          const dy = Math.sin(theta) * currentOrbit;
-          dotEl.style.transform = `translate3d(${dx - 2}px, ${dy - 2}px, 0)`;
-        }
       }
 
       rafId = requestAnimationFrame(tick);
@@ -132,13 +105,12 @@ export function CustomCursor() {
       className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
       aria-hidden="true"
     >
-      {/* Unified rigid cursor cluster so the ring shape never breaks apart on motion */}
       <div
         ref={clusterRef}
         className="fixed top-0 left-0 will-change-transform"
         style={{ opacity: 0 }}
       >
-        {/* Fixed center minimal circle */}
+        {/* Single minimal cursor circle */}
         <div
           ref={innerCircleRef}
           className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] transition-colors duration-200"
@@ -148,19 +120,6 @@ export function CustomCursor() {
             borderColor: 'var(--foreground)',
           }}
         />
-
-        {/* Rotating ring of 5 fixed small circles */}
-        <div ref={orbitRingRef} className="absolute top-0 left-0 will-change-transform">
-          {Array.from({ length: SATELLITE_COUNT }).map((_, i) => (
-            <div
-              key={i}
-              ref={(el) => {
-                dotRefs.current[i] = el;
-              }}
-              className="absolute top-0 left-0 w-1 h-1 rounded-full bg-accent"
-            />
-          ))}
-        </div>
       </div>
     </div>
   );
