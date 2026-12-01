@@ -200,7 +200,7 @@ export const PORTFOLIO_CONTENT = {
     },
     sampleProjects: PROJECTS.map((project, idx) => ({
       id: project.id,
-      number: String(idx + 1).padStart(2, '0'),
+      number: project.number || String(idx + 1).padStart(2, '0'),
       name: project.name,
       title: project.title,
       category: project.category,

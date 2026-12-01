@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { PORTFOLIO_CONTENT } from '@/data/portfolio';
@@ -12,18 +12,29 @@ import {
 } from '@/data/projects';
 import { SectionHeader } from './SectionHeader';
 import { ProjectFilters } from './ProjectFilters';
-import { ProjectCard } from './ProjectCard';
+import { ProjectRow } from './ProjectRow';
 import { CaseStudyModal } from './CaseStudyModal';
 
 export function ProjectsSection() {
   const { projects, personal } = PORTFOLIO_CONTENT;
   const shouldReduceMotion = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [supportsHover, setSupportsHover] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
 
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const sync = () => setSupportsHover(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
   const normalizedProjects = useMemo(
-    () => PROJECTS.map((project) => normalizeProject(project)),
+    () => PROJECTS.map((project, idx) => normalizeProject(project, idx)),
     []
   );
 
@@ -45,8 +56,19 @@ export function ProjectsSection() {
     [activeCategory, normalizedProjects]
   );
 
+  const handleSelectCategory = (category: string) => {
+    setActiveCategory(category);
+    setExpandedId(null);
+    setHoveredId(null);
+  };
+
+  const handleToggleRow = (id: string) => {
+    setExpandedId((prev) => (prev === id ? null : id));
+  };
+
   const handleOpenCaseStudy = (project: Project, opener: HTMLElement | null) => {
     triggerRef.current = opener;
+    setExpandedId(project.id);
     setSelectedProject(project);
   };
 
@@ -93,24 +115,39 @@ export function ProjectsSection() {
       <ProjectFilters
         categories={categories}
         activeCategory={activeCategory}
-        onSelect={setActiveCategory}
+        onSelect={handleSelectCategory}
       />
 
       {filteredProjects.length > 0 ? (
         <motion.div
           key={activeCategory}
-          initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.985 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18, ease: 'easeOut' }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-4"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={
+            shouldReduceMotion ? { duration: 0 } : { duration: 0.2, ease: 'easeOut' }
+          }
+          className="w-full"
         >
-          {filteredProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onOpen={handleOpenCaseStudy}
-            />
-          ))}
+          {filteredProjects.map((project) => {
+            const isOpen =
+              expandedId === project.id ||
+              (supportsHover && hoveredId === project.id);
+
+            return (
+              <ProjectRow
+                key={project.id}
+                project={project}
+                isOpen={isOpen}
+                supportsHover={supportsHover}
+                onMouseEnter={() => setHoveredId(project.id)}
+                onMouseLeave={() =>
+                  setHoveredId((cur) => (cur === project.id ? null : cur))
+                }
+                onToggle={() => handleToggleRow(project.id)}
+                onReadCaseStudy={handleOpenCaseStudy}
+              />
+            );
+          })}
         </motion.div>
       ) : (
         <div className="rounded-xl border border-border bg-surface/60 py-10 text-center text-xs font-mono text-muted">
