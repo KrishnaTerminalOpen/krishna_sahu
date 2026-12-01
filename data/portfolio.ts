@@ -4,9 +4,12 @@
  * Values marked with `// PLACEHOLDER` are dummy/sample values ready to be replaced.
  */
 
+import { PROJECTS, PROJECT_CATEGORIES } from './projects';
+
 export interface ProjectItem {
   id: string;
   number?: string;
+  name?: string;
   title: string;
   category: 'Machine Learning' | 'Data Science' | 'Data Analytics' | 'Web Development';
   metric: string;
@@ -177,13 +180,8 @@ export const PORTFOLIO_CONTENT = {
     sectionNumber: '03',
     sectionTitle: 'Projects',
     description: 'Selected machine learning systems and analytical products with verified quantitative impact.', // PLACEHOLDER
-    categories: [
-      'All',
-      'Machine Learning',
-      'Data Science',
-      'Data Analytics',
-      'Web Development',
-    ] as const,
+    categories: PROJECT_CATEGORIES,
+    viewAllGitHubLabel: 'View all on GitHub',
     labels: {
       architecture: 'Architecture:',
       productionStack: 'Production Stack',
@@ -197,95 +195,26 @@ export const PORTFOLIO_CONTENT = {
       modalResults: 'Verified Results & Measured Outcomes',
       modalTech: 'Technologies & Frameworks Deployed',
       modalSource: 'View Source Code',
-      modalLive: 'Live Interactive Demo',
-      modalClose: 'Close Escape',
+      modalLive: 'Live Demo',
+      modalClose: 'Close Esc',
     },
-    sampleProjects: [
-      {
-        id: 'auravision',
-        number: '01',
-        title: 'AuraVision: Real-Time Defect Detection', // PLACEHOLDER
-        category: 'Machine Learning',
-        metric: '98.4% Precision · 32ms Latency', // PLACEHOLDER
-        year: '2024', // PLACEHOLDER
-        summary:
-          'Edge-deployable computer vision pipeline utilizing optimized YOLOv8 and PyTorch to classify manufacturing surface anomalies in real-time.', // PLACEHOLDER
-        architecture: 'Edge Sensor → TensorRT Quantized YOLOv8 → Async FastAPI Microservice', // PLACEHOLDER
-        tech: ['PyTorch', 'YOLOv8', 'FastAPI', 'Docker', 'OpenCV'], // PLACEHOLDER
-        problem:
-          'Manual visual inspection suffered an 18% false-negative rate, causing expensive assembly line recalls and inconsistent quality audits.', // PLACEHOLDER
-        approach:
-          'Engineered a lightweight spatial-attention backbone with TensorRT quantization, trained on 45,000 augmented defect frames with sub-50ms constraints.', // PLACEHOLDER
-        results:
-          'Achieved 98.4% precision with 32ms inference latency per frame, reducing quality inspection overhead by 62%.', // PLACEHOLDER
-        imageUrl: '', // PLACEHOLDER
-        githubUrl: 'https://github.com/krishnasahu/auravision', // PLACEHOLDER
-        liveUrl: '', // PLACEHOLDER
-      },
-      {
-        id: 'finsignal',
-        number: '02',
-        title: 'FinSignal: Market Sentiment & Signal Engine', // PLACEHOLDER
-        category: 'Data Science',
-        metric: '84.2% F1 · 1.2M Records/Day', // PLACEHOLDER
-        year: '2024', // PLACEHOLDER
-        summary:
-          'Automated NLP system ingesting SEC filings, financial news, and earnings call transcripts to generate calibrated predictive sentiment signals.', // PLACEHOLDER
-        architecture: 'SEC RSS Feeds → Domain FinBERT + spaCy NER → PostgreSQL Vector Index', // PLACEHOLDER
-        tech: ['Python', 'Transformers', 'spaCy', 'PostgreSQL', 'Next.js'], // PLACEHOLDER
-        problem:
-          'Financial analysts were overwhelmed by hundreds of quarterly 10-K filings, delaying market reaction times and missing key inflection points.', // PLACEHOLDER
-        approach:
-          'Fine-tuned a domain-adapted FinBERT model with temporal decay scoring and entity resolution over live RSS streams.', // PLACEHOLDER
-        results:
-          '84.2% directional F1 score while processing 1.2M textual items daily with under 500ms processing lag.', // PLACEHOLDER
-        imageUrl: '/projects/finsignal.svg', // PLACEHOLDER
-        githubUrl: 'https://github.com/krishnasahu/finsignal', // PLACEHOLDER
-        liveUrl: 'https://finsignal-demo.vercel.app', // PLACEHOLDER
-      },
-      {
-        id: 'pulsemetrics',
-        number: '03',
-        title: 'PulseMetrics: Enterprise SaaS Churn Intelligence', // PLACEHOLDER
-        category: 'Data Analytics',
-        metric: '40% Churn Drop · ROC-AUC 0.91', // PLACEHOLDER
-        year: '2023', // PLACEHOLDER
-        summary:
-          'Predictive cohort analysis platform identifying early customer disengagement patterns through survival analysis and gradient boosting on 68 behavioral features.', // PLACEHOLDER
-        architecture: 'PostgreSQL Data Warehouse → XGBoost Hazard Model → Streamlit Telemetry', // PLACEHOLDER
-        tech: ['Python', 'XGBoost', 'Pandas', 'Streamlit', 'SQL'], // PLACEHOLDER
-        problem:
-          'A B2B SaaS platform was losing 6.5% monthly recurring revenue to undetected customer churn without early warning indicators.', // PLACEHOLDER
-        approach:
-          'Formulated a time-varying hazard model tracking feature adoption velocity, support ticket cadence, and usage inflection curves.', // PLACEHOLDER
-        results:
-          'Enabled targeted proactive interventions that cut customer churn by 40% and preserved an estimated $140k in annual ARR.', // PLACEHOLDER
-        imageUrl: '/projects/pulsemetrics.svg', // PLACEHOLDER
-        githubUrl: 'https://github.com/krishnasahu/pulsemetrics', // PLACEHOLDER
-        liveUrl: 'https://pulsemetrics-demo.vercel.app', // PLACEHOLDER
-      },
-      {
-        id: 'synthetix',
-        number: '04',
-        title: 'Synthetix: Interactive Model Diagnostic Workbench', // PLACEHOLDER
-        category: 'Web Development',
-        metric: 'Sub-15ms · 100% Client-Side', // PLACEHOLDER
-        year: '2023', // PLACEHOLDER
-        summary:
-          'Zero-dependency model evaluation workbench in Next.js and D3.js. Lets teams inspect confusion matrices, ROC curves, and thresholds on million-row sets directly in the browser.', // PLACEHOLDER
-        architecture: 'In-Browser WebAssembly Kernel → D3.js Render Layer → Next.js App Router', // PLACEHOLDER
-        tech: ['Next.js', 'TypeScript', 'D3.js', 'WebAssembly', 'Tailwind CSS'], // PLACEHOLDER
-        problem:
-          'Static Jupyter notebook plots hindered cross-functional collaboration and delayed stakeholder model sign-off.', // PLACEHOLDER
-        approach:
-          'Developed a client-side D3 visualization workbench with Web Workers for real-time slicing and threshold tuning across million-row validation sets.', // PLACEHOLDER
-        results:
-          'Accelerated model auditing workflows by 3.5x across research teams and eliminated the need for external notebook hosting.', // PLACEHOLDER
-        imageUrl: '/projects/synthetix.svg', // PLACEHOLDER
-        githubUrl: 'https://github.com/krishnasahu/synthetix', // PLACEHOLDER
-        liveUrl: 'https://synthetix-demo.vercel.app', // PLACEHOLDER
-      },
-    ] as ProjectItem[],
+    sampleProjects: PROJECTS.map((project, idx) => ({
+      id: project.id,
+      number: String(idx + 1).padStart(2, '0'),
+      name: project.name,
+      title: project.title,
+      category: project.category,
+      metric: project.metric,
+      year: project.year,
+      summary: project.description,
+      tech: project.tech,
+      problem: project.problem,
+      approach: project.methodology,
+      results: project.results,
+      githubUrl: project.repoUrl,
+      liveUrl: project.liveUrl,
+      imageUrl: project.image,
+    })) as ProjectItem[],
   },
 
   // 04 / Experience
