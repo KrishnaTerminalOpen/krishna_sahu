@@ -25,6 +25,7 @@ export function ProjectsSection() {
         number={projects.sectionNumber}
         title={projects.sectionTitle}
         description={projects.description}
+        labelClassName="text-lg sm:text-xl"
       />
 
       {/* Filter Tabs */}
