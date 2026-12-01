@@ -64,7 +64,7 @@ export const PORTFOLIO_CONTENT = {
   // Navigation
   nav: {
     items: [
-      { label: 'Work', href: '#projects' },
+      { label: 'Projects', href: '#projects' },
       { label: 'Contact', href: '#contact' },
     ],
   },
@@ -101,7 +101,7 @@ export const PORTFOLIO_CONTENT = {
     eyebrow: '00 / PORTFOLIO',
     intro:
       'Data Science & AI/ML engineer building practical, reliable machine learning products and modern data systems. Focused on reproducible pipelines, deterministic evaluation, and fast interfaces.', // PLACEHOLDER
-    ctaLabel: 'Explore Work',
+    ctaLabel: 'Explore Projects',
     links: {
       email: 'Email',
       github: 'GitHub',
@@ -172,10 +172,10 @@ export const PORTFOLIO_CONTENT = {
     ] as SkillItem[],
   },
 
-  // 03 / Selected Work
+  // 03 / Projects
   projects: {
     sectionNumber: '03',
-    sectionTitle: 'Work',
+    sectionTitle: 'Projects',
     description: 'Selected machine learning systems and analytical products with verified quantitative impact.', // PLACEHOLDER
     categories: [
       'All',
