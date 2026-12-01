@@ -129,10 +129,10 @@ export const PORTFOLIO_CONTENT = {
     ] as SkillItem[],
   },
 
-  // 03 / Projects
+  // 03 / Works
   projects: {
     sectionNumber: "03",
-    sectionTitle: "Projects",
+    sectionTitle: "Works",
     description: "Selected machine learning systems and analytical products with verified quantitative impact.",
     categories: [
       "All",

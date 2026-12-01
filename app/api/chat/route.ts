@@ -44,7 +44,7 @@ function answerFromKnowledgeBase(query: string): string | null {
     if (q.includes('synthetix') || q.includes('diagnostic') || q.includes('workbench')) {
       return `**Synthetix** is an interactive model diagnostic workbench built in Next.js, D3.js, and WebAssembly, enabling instant client-side slicing of confusion matrices and ROC curves under 15ms.`;
     }
-    return `Krishna has engineered 4 featured production systems:\n\n1. **AuraVision**: Real-time defect detection with PyTorch & YOLOv8 (98.4% precision, 32ms latency).\n2. **FinSignal**: Financial sentiment NLP engine using FinBERT (1.2M records/day).\n3. **PulseMetrics**: SaaS customer churn prediction with XGBoost (40% churn reduction).\n4. **Synthetix**: Client-side ML evaluation workbench in Next.js & D3.js.\n\nClick any card in the Projects section to inspect the full case study!`;
+    return `Krishna has engineered 4 featured production systems:\n\n1. **AuraVision**: Real-time defect detection with PyTorch & YOLOv8 (98.4% precision, 32ms latency).\n2. **FinSignal**: Financial sentiment NLP engine using FinBERT (1.2M records/day).\n3. **PulseMetrics**: SaaS customer churn prediction with XGBoost (40% churn reduction).\n4. **Synthetix**: Client-side ML evaluation workbench in Next.js & D3.js.\n\nClick any item in the Works section to inspect the full case study!`;
   }
 
   // Availability / Hiring / Internships

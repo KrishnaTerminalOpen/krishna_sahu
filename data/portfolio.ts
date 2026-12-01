@@ -67,7 +67,7 @@ export const PORTFOLIO_CONTENT = {
   // Navigation
   nav: {
     items: [
-      { label: 'Projects', href: '#projects' },
+      { label: 'Works', href: '#projects' },
       { label: 'Contact', href: '#contact' },
     ],
   },
@@ -175,10 +175,10 @@ export const PORTFOLIO_CONTENT = {
     ] as SkillItem[],
   },
 
-  // 03 / Projects
+  // 03 / Works
   projects: {
     sectionNumber: '03',
-    sectionTitle: 'Projects',
+    sectionTitle: 'Works',
     description: 'Selected machine learning systems and analytical products with verified quantitative impact.', // PLACEHOLDER
     categories: PROJECT_CATEGORIES,
     viewAllGitHubLabel: 'View all on GitHub',
