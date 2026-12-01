@@ -323,23 +323,23 @@ export const PORTFOLIO_CONTENT = {
     ] as ExperienceItem[],
   },
 
-  // 04 / Education (Latest first: MCA, then B.Sc. IT)
+  // 04 / Education (Chronological: B.Sc. IT, then MCA)
   education: {
     sectionNumber: '04',
     sectionTitle: 'Education',
     items: [
-      {
-        degree: 'Master of Computer Applications (MCA)',
-        institution: 'Manipal Institute of Technology (MIT), Manipal',
-        period: '2026 – 2028',
-        status: 'Ongoing',
-      },
       {
         degree: 'Bachelor of Science in Information Technology (B.Sc. IT)',
         institution: 'L S Raheja College, Mumbai University',
         period: '2022 – 2025',
         status: 'Completed',
         cgpa: 'CGPA 8.9 / 10',
+      },
+      {
+        degree: 'Master of Computer Applications (MCA)',
+        institution: 'Manipal Institute of Technology (MIT), Manipal',
+        period: '2026 – 2028',
+        status: 'Ongoing',
       },
     ] as EducationItem[],
   },
