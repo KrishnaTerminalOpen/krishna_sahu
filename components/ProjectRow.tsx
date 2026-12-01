@@ -67,10 +67,10 @@ export function ProjectRow({
       {/* Primary Row Content */}
       <div className="flex items-center justify-between gap-3 sm:gap-4 min-w-0">
         <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0 flex-1">
-          {/* Big Outlined FIG Number */}
+          {/* Outlined FIG Number */}
           <span
             aria-hidden="true"
-            className="w-[42px] sm:w-[66px] shrink-0 font-mono text-[32px] sm:text-[46px] font-bold leading-none select-none tabular-nums transition-colors duration-300 motion-reduce:transition-none"
+            className="w-[32px] sm:w-[44px] shrink-0 font-mono text-[24px] sm:text-[30px] font-bold leading-none select-none tabular-nums transition-colors duration-300 motion-reduce:transition-none"
             style={{
               color: isOpen ? 'var(--accent)' : 'transparent',
               WebkitTextStroke: isOpen
@@ -149,14 +149,14 @@ export function ProjectRow({
         </span>
       </div>
 
-      {/* Expandable Detail Panel aligned under Name (24px + 82px = 106px on sm+) */}
+      {/* Expandable Detail Panel aligned under Name */}
       <div
         aria-hidden={!isOpen}
         className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out motion-reduce:transition-none ${
           isOpen ? 'max-h-[340px] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        <div className="pt-3.5 pb-1 pl-0 sm:pl-[82px] space-y-3">
+        <div className="pt-3.5 pb-1 pl-0 sm:pl-[60px] space-y-3">
           {project.description && (
             <p className="font-sans text-[13px] text-muted leading-relaxed max-w-[440px]">
               {project.description}
