@@ -1,6 +1,6 @@
 /**
  * PROJECTS DATA SOURCE OF TRUTH
- * Single array powering the 03 / Projects index list, category filters, CommandPalette, and CaseStudyModal.
+ * Single array powering the 03 / Works index list, CommandPalette, and CaseStudyModal.
  * User-added projects can be appended directly to `PROJECTS` using the `Project` shape below.
  */
 
@@ -41,107 +41,29 @@ export const DEFAULT_SPARK: number[] = [10, 14, 12, 18, 16, 22];
 
 export const PROJECTS: Project[] = [
   {
-    id: 'auravision',
-    slug: 'auravision',
+    id: 'spendwise',
+    slug: 'spendwise',
     number: '01',
-    name: 'AuraVision',
-    title: 'AuraVision: Real-Time Defect Detection',
-    category: 'Machine Learning',
-    year: '2024',
-    metricShort: '98.4%',
-    metricLabel: 'precision',
-    metric: '98.4% Precision · 32ms Latency',
-    spark: [10, 14, 13, 18, 20, 22],
-    description:
-      'Edge-deployable computer vision pipeline utilizing optimized YOLOv8 and PyTorch to classify manufacturing surface anomalies in real-time.',
-    problem:
-      'Manual visual inspection suffered an 18% false-negative rate, causing expensive assembly line recalls and inconsistent quality audits.',
-    methodology:
-      'Engineered a lightweight spatial-attention backbone with TensorRT quantization, trained on 45,000 augmented defect frames with sub-50ms constraints.',
-    results:
-      'Achieved 98.4% precision with 32ms inference latency per frame, reducing quality inspection overhead by 62%.',
-    tech: ['PyTorch', 'YOLOv8', 'FastAPI', 'Docker', 'OpenCV'],
-    repoUrl: 'https://github.com/krishnasahu/auravision',
-    liveUrl: '',
-    image: '',
-  },
-  {
-    id: 'finsignal',
-    slug: 'finsignal',
-    number: '02',
-    // TODO: Replace placeholder project name, title, metrics, spark, copy, tech, and URLs with your real project details.
-    name: 'FinSignal',
-    title: 'FinSignal: Market Sentiment & Signal Engine',
-    category: 'Data Science',
-    year: '2024',
-    metricShort: '84.2%',
-    metricLabel: 'F1',
-    metric: '84.2% F1 · 1.2M Records/Day',
-    spark: [9, 13, 17, 15, 21, 19],
-    description:
-      'Automated NLP system ingesting SEC filings, financial news, and earnings call transcripts to generate calibrated predictive sentiment signals.',
-    problem:
-      'Financial analysts were overwhelmed by hundreds of quarterly 10-K filings, delaying market reaction times and missing key inflection points.',
-    methodology:
-      'Fine-tuned a domain-adapted FinBERT model with temporal decay scoring and entity resolution over live RSS streams.',
-    results:
-      '84.2% directional F1 score while processing 1.2M textual items daily with under 500ms processing lag.',
-    tech: ['Python', 'Transformers', 'spaCy', 'PostgreSQL', 'Next.js'],
-    repoUrl: 'https://github.com/krishnasahu/finsignal',
-    liveUrl: 'https://finsignal-demo.vercel.app',
-    image: '/projects/finsignal.svg',
-  },
-  {
-    id: 'pulsemetrics',
-    slug: 'pulsemetrics',
-    number: '03',
-    // TODO: Replace placeholder project name, title, metrics, spark, copy, tech, and URLs with your real project details.
-    name: 'PulseMetrics',
-    title: 'PulseMetrics: Enterprise SaaS Churn Intelligence',
-    category: 'Data Analytics',
-    year: '2023',
-    metricShort: '-40%',
-    metricLabel: 'churn',
-    metric: '40% Churn Drop · ROC-AUC 0.91',
-    spark: [22, 19, 16, 13, 10, 8],
-    description:
-      'Predictive cohort analysis platform identifying early customer disengagement patterns through survival analysis and gradient boosting on 68 behavioral features.',
-    problem:
-      'A B2B SaaS platform was losing 6.5% monthly recurring revenue to undetected customer churn without early warning indicators.',
-    methodology:
-      'Formulated a time-varying hazard model tracking feature adoption velocity, support ticket cadence, and usage inflection curves.',
-    results:
-      'Enabled targeted proactive interventions that cut customer churn by 40% and preserved an estimated $140k in annual ARR.',
-    tech: ['Python', 'XGBoost', 'Pandas', 'Streamlit', 'SQL'],
-    repoUrl: 'https://github.com/krishnasahu/pulsemetrics',
-    liveUrl: 'https://pulsemetrics-demo.vercel.app',
-    image: '/projects/pulsemetrics.svg',
-  },
-  {
-    id: 'synthetix',
-    slug: 'synthetix',
-    number: '04',
-    // TODO: Replace placeholder project name, title, metrics, spark, copy, tech, and URLs with your real project details.
-    name: 'Synthetix',
-    title: 'Synthetix: Interactive Model Diagnostic Workbench',
+    name: 'SpendWise',
+    title: 'SpendWise — Intelligent Personal Finance Operating System',
     category: 'Web Development',
-    year: '2023',
-    metricShort: '15ms',
-    metricLabel: 'render',
-    metric: 'Sub-15ms · 100% Client-Side',
-    spark: [20, 17, 14, 12, 10, 8],
+    year: '2026',
+    metricShort: '10+',
+    metricLabel: 'core modules',
+    metric: 'Full-Stack · Hybrid ML + Offline PWA',
+    spark: [12, 15, 14, 18, 20, 22],
     description:
-      'Zero-dependency model evaluation workbench in Next.js and D3.js. Lets teams inspect confusion matrices, ROC curves, and thresholds on million-row sets directly in the browser.',
+      'Full-stack, offline-capable personal finance web app built with Python (Flask), Turso LibSQL/SQLite, hybrid TF-IDF + Naive Bayes categorization, Gemini AI assistant, and OpenAPI 3.0.',
     problem:
-      'Static Jupyter notebook plots hindered cross-functional collaboration and delayed stakeholder model sign-off.',
+      'Personal finance tracking across bank, cash, wallet, and credit accounts often lacks automated expense categorization, offline reliability, group bill splitting, and proactive overspending forecasts in one unified platform.',
     methodology:
-      'Developed a client-side D3 visualization workbench with Web Workers for real-time slicing and threshold tuning across million-row validation sets.',
+      'Built a multi-tenant Flask 3.x backend with Turso LibSQL / SQLite3, an offline-first PWA service worker sync queue, RFC 6238 TOTP 2FA & CSRF security hardening, Gemini function-calling Q&A + receipt vision OCR, and a pure-Python hybrid TF-IDF Multinomial Naive Bayes categorizer.',
     results:
-      'Accelerated model auditing workflows by 3.5x across research teams and eliminated the need for external notebook hosting.',
-    tech: ['Next.js', 'TypeScript', 'D3.js', 'WebAssembly', 'Tailwind CSS'],
-    repoUrl: 'https://github.com/krishnasahu/synthetix',
-    liveUrl: 'https://synthetix-demo.vercel.app',
-    image: '/projects/synthetix.svg',
+      'Delivered 10 integrated modules—executive net-worth analytics, day-of-week budget forecasting, anomaly detection, Splitwise-style minimum-transaction settlement with UPI deep links, a What-If simulator, and Swagger OpenAPI 3.0 docs—deployed live on Vercel.',
+    tech: ['Python', 'Flask', 'Turso LibSQL', 'SQLite', 'Gemini API', 'Chart.js', 'PWA', 'Docker'],
+    repoUrl: 'https://github.com/KrishnaTerminalOpen/expenditure-tracker-',
+    liveUrl: 'https://myspendwise-app.vercel.app',
+    image: '/projects/spendwise.jpg',
   },
 ];
 
