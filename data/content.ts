@@ -52,7 +52,7 @@ export const PORTFOLIO_CONTENT = {
   personal: {
     name: "Krishna Sahu",
     shortName: "Krishna",
-    role: "Full-Stack Developer & AI/ML in progress",
+    role: "Full-Stack Web Developer & AI/ML in progress",
     tagline: "I build full-stack web apps that solve real problems, and now I'm growing into AI and data science.",
     location: "Bengaluru, India",
     statusText: "Open to engineering roles & collaborations",
@@ -78,7 +78,7 @@ export const PORTFOLIO_CONTENT = {
     sectionNumber: "01",
     sectionTitle: "About",
     lead:
-      "As a Full-Stack Developer & AI/ML in progress, I build web apps that solve real problems. I'm now growing into AI and data science, aiming to bring machine learning into software people can actually use.",
+      "As a Full-Stack Web Developer & AI/ML in progress, I build web apps that solve real problems. I'm now growing into AI and data science, aiming to bring machine learning into software people can actually use.",
     stats: [
       { value: 3, label: "Years building", suffix: "+" },
       { value: 14, label: "Projects deployed", suffix: "+" },
