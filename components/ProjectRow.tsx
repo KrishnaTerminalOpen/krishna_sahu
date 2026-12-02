@@ -52,7 +52,7 @@ export function ProjectRow({
       onMouseLeave={supportsHover ? onMouseLeave : undefined}
       onClick={onToggle}
       onKeyDown={handleKeyDown}
-      className={`relative group border-t border-border last:border-b px-4 sm:px-6 py-4 sm:py-5 cursor-pointer transition-colors duration-300 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${
+      className={`relative group border-t first:border-t-0 border-border last:border-b px-4 sm:px-6 py-4 sm:py-5 cursor-pointer transition-colors duration-300 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${
         isOpen ? 'bg-accent/[0.045]' : 'bg-transparent'
       }`}
     >

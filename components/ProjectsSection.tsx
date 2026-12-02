@@ -70,7 +70,7 @@ export function ProjectsSection() {
         number={projects.sectionNumber}
         title={projects.sectionTitle}
         labelClassName="text-lg sm:text-xl"
-        className="mb-6 pb-4"
+        className="mb-0 pb-4"
         rightAction={
           <div className="inline-flex items-center gap-2.5">
             <a
