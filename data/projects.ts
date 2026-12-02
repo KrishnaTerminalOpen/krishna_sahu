@@ -48,8 +48,8 @@ export const PROJECTS: Project[] = [
     title: 'SpendWise — Intelligent Personal Finance Operating System',
     category: 'Web Development',
     year: '2026',
-    metricShort: '10+',
-    metricLabel: 'core modules',
+    metricShort: '',
+    metricLabel: '',
     metric: 'Full-Stack · Hybrid ML + Offline PWA',
     spark: [12, 15, 14, 18, 20, 22],
     description:
@@ -59,7 +59,7 @@ export const PROJECTS: Project[] = [
     methodology:
       'Built a multi-tenant Flask 3.x backend with Turso LibSQL / SQLite3, an offline-first PWA service worker sync queue, RFC 6238 TOTP 2FA & CSRF security hardening, Gemini function-calling Q&A + receipt vision OCR, and a pure-Python hybrid TF-IDF Multinomial Naive Bayes categorizer.',
     results:
-      'Delivered 10 integrated modules—executive net-worth analytics, day-of-week budget forecasting, anomaly detection, Splitwise-style minimum-transaction settlement with UPI deep links, a What-If simulator, and Swagger OpenAPI 3.0 docs—deployed live on Vercel.',
+      'Delivered executive net-worth analytics, day-of-week budget forecasting, anomaly detection, Splitwise-style minimum-transaction settlement with UPI deep links, a What-If simulator, and Swagger OpenAPI 3.0 docs—deployed live on Vercel.',
     tech: ['Python', 'Flask', 'Turso LibSQL', 'SQLite', 'Gemini API', 'Chart.js', 'PWA', 'Docker'],
     repoUrl: 'https://github.com/KrishnaTerminalOpen/expenditure-tracker-',
     liveUrl: 'https://myspendwise-app.vercel.app',
@@ -92,8 +92,6 @@ export function normalizeProject(
 ): Project {
   const shortName = input.name?.trim() || input.title.split(':')[0].trim() || input.title;
   const fullMetric = input.metric?.trim() || '';
-  const firstSegment = fullMetric.split('·')[0]?.trim() || '';
-  const fallbackTokens = firstSegment.split(/\s+/);
 
   return {
     id: input.id,
@@ -103,9 +101,8 @@ export function normalizeProject(
     title: input.title,
     category: input.category,
     year: input.year?.trim() || String(new Date().getFullYear()),
-    metricShort: input.metricShort?.trim() || fallbackTokens[0] || '—',
-    metricLabel:
-      input.metricLabel?.trim() || fallbackTokens.slice(1).join(' ').toLowerCase() || 'metric',
+    metricShort: input.metricShort?.trim() || '',
+    metricLabel: input.metricLabel?.trim() || '',
     metric: fullMetric,
     spark: sanitizeSpark(input.spark),
     description: input.description?.trim() || '',

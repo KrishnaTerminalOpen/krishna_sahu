@@ -25,6 +25,7 @@ export function ProjectRow({
 }: ProjectRowProps) {
   const visibleTech = project.tech.slice(0, 4);
   const hasRepo = Boolean(project.repoUrl?.trim());
+  const hasHeroMetric = Boolean(project.metricShort?.trim());
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.target !== e.currentTarget) return;
@@ -96,45 +97,53 @@ export function ProjectRow({
             </div>
 
             {/* Mobile Hero Metric (<640px) */}
-            <div className="sm:hidden mt-2 flex items-baseline gap-2 min-w-0">
-              <span className="font-mono text-[22px] font-medium text-accent leading-none tabular-nums">
-                {project.metricShort}
-              </span>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-muted truncate">
-                {project.metricLabel}
-              </span>
-            </div>
+            {hasHeroMetric && (
+              <div className="sm:hidden mt-2 flex items-baseline gap-2 min-w-0">
+                <span className="font-mono text-[22px] font-medium text-accent leading-none tabular-nums">
+                  {project.metricShort}
+                </span>
+                {project.metricLabel && (
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-muted truncate">
+                    {project.metricLabel}
+                  </span>
+                )}
+              </div>
+            )}
           </div>
         </div>
 
         {/* Desktop Hero Metric + Decorative Mini Bars */}
-        <div className="hidden sm:flex flex-col items-end shrink-0 mr-2">
-          <div className="flex items-baseline gap-2">
-            <span className="font-mono text-[28px] md:text-[30px] font-medium text-accent leading-none tabular-nums">
-              {project.metricShort}
-            </span>
-            <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
-              {project.metricLabel}
-            </span>
-          </div>
+        {hasHeroMetric && (
+          <div className="hidden sm:flex flex-col items-end shrink-0 mr-2">
+            <div className="flex items-baseline gap-2">
+              <span className="font-mono text-[28px] md:text-[30px] font-medium text-accent leading-none tabular-nums">
+                {project.metricShort}
+              </span>
+              {project.metricLabel && (
+                <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
+                  {project.metricLabel}
+                </span>
+              )}
+            </div>
 
-          <div
-            aria-hidden="true"
-            className="flex items-end gap-[3px] h-[22px] mt-1.5"
-          >
-            {project.spark.map((height, idx) => (
-              <span
-                key={idx}
-                className={`w-[5px] rounded-[1px] transition-colors duration-300 motion-reduce:transition-none ${
-                  isOpen
-                    ? 'bg-accent'
-                    : 'bg-foreground/25 dark:bg-white/25'
-                }`}
-                style={{ height: `${height}px` }}
-              />
-            ))}
+            <div
+              aria-hidden="true"
+              className="flex items-end gap-[3px] h-[22px] mt-1.5"
+            >
+              {project.spark.map((height, idx) => (
+                <span
+                  key={idx}
+                  className={`w-[5px] rounded-[1px] transition-colors duration-300 motion-reduce:transition-none ${
+                    isOpen
+                      ? 'bg-accent'
+                      : 'bg-foreground/25 dark:bg-white/25'
+                  }`}
+                  style={{ height: `${height}px` }}
+                />
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Arrow Circle */}
         <span
