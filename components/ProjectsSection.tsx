@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Github } from 'lucide-react';
 import { PORTFOLIO_CONTENT } from '@/data/portfolio';
 import {
   PROJECTS,
@@ -72,15 +72,27 @@ export function ProjectsSection() {
         labelClassName="text-lg sm:text-xl"
         className="mb-6 pb-4"
         rightAction={
-          <a
-            href={personal.socials.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-xs sm:text-sm text-accent hover:text-accent-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
-          >
-            <span>{projects.viewAllGitHubLabel}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
+          <div className="inline-flex items-center gap-2.5">
+            <a
+              href={personal.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-xs sm:text-sm text-accent hover:text-accent-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+            >
+              <span>{projects.viewAllGitHubLabel}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href={personal.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open GitHub profile"
+              title="GitHub"
+              className="w-8 h-8 rounded-full border border-border bg-surface flex items-center justify-center text-muted hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <Github className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
         }
       />
 
