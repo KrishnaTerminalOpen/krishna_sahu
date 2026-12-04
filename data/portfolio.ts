@@ -162,7 +162,6 @@ export const PORTFOLIO_CONTENT = {
       { name: 'C++', category: 'Languages', context: 'Algorithm optimization and performance foundations' }, // PLACEHOLDER
       { name: 'PyTorch', category: 'ML/AI', context: 'Custom neural backbones and fine-tuning pipelines' }, // PLACEHOLDER
       { name: 'Scikit-learn', category: 'ML/AI', context: 'Ensemble trees, cross-validation, and feature scaling' }, // PLACEHOLDER
-      { name: 'Hugging Face', category: 'ML/AI', context: 'Fine-tuning domain-specific transformer models' }, // PLACEHOLDER
       { name: 'Pandas & NumPy', category: 'Analytics', context: 'Vectorized wrangling and numerical profiling' }, // PLACEHOLDER
       { name: 'Tableau', category: 'Analytics', context: 'Executive retention tracking and cohort dashboards' }, // PLACEHOLDER
       { name: 'Statistical Modeling', category: 'Analytics', context: 'Hypothesis testing and survival analysis' }, // PLACEHOLDER

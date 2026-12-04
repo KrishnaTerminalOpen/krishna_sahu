@@ -15,7 +15,7 @@
   ],
   "skills": {
     "languages": ["Python", "SQL (PostgreSQL)", "TypeScript", "C++"],
-    "machine_learning": ["PyTorch", "Scikit-learn", "Transformers"],
+    "machine_learning": ["PyTorch", "Scikit-learn"],
     "analytics": ["Pandas", "NumPy", "Tableau", "Statistical Modeling"],
     "web_and_cloud": ["Next.js", "FastAPI", "Docker", "Git", "GitHub Actions"]
   },
