@@ -21,28 +21,10 @@
   },
   "featured_projects": [
     {
-      "name": "AuraVision",
-      "category": "Machine Learning",
-      "metric": "98.4% Precision · 32ms",
-      "summary": "Real-time edge defect detection pipeline with YOLOv8, PyTorch, and FastAPI."
-    },
-    {
-      "name": "FinSignal",
-      "category": "Data Science",
-      "metric": "84.2% F1 · 1.2M docs/day",
-      "summary": "Financial sentiment pipeline ingesting SEC filings and earnings call transcripts with FinBERT."
-    },
-    {
-      "name": "PulseMetrics",
-      "category": "Data Analytics",
-      "metric": "40% Churn Drop · AUC 0.91",
-      "summary": "Predictive B2B retention platform using survival analysis and gradient boosting on 68 behavioral features."
-    },
-    {
-      "name": "Synthetix",
+      "name": "SpendWise",
       "category": "Web Development",
-      "metric": "Sub-15ms · Pure Client-Side",
-      "summary": "Interactive model diagnostic workbench built with Next.js, D3.js, and WebAssembly."
+      "metric": "Full-Stack · Hybrid ML + Offline PWA",
+      "summary": "Full-stack, offline-capable personal finance web app built with Python (Flask), Supabase PostgreSQL (with SQLite fallback), hybrid TF-IDF + Naive Bayes categorization, Gemini AI assistant, and OpenAPI 3.0."
     }
   ],
   "experience": [

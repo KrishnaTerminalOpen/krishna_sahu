@@ -27,23 +27,11 @@ function answerFromKnowledgeBase(query: string): string | null {
 
   // Greetings
   if (['hi', 'hello', 'hey', 'greetings', 'who are you'].some((kw) => q === kw || q.startsWith(kw + ' '))) {
-    return `Hello! I am Aura, an intelligent AI assistant on Krishna Sahu's portfolio. You can ask me about Krishna's machine learning research, his technical skills, projects (like AuraVision or FinSignal), or any general question. How can I help you?`;
+    return `Hello! I am Aura, an intelligent AI assistant on Krishna Sahu's portfolio. You can ask me about Krishna's technical skills, projects (like SpendWise), or any general question. How can I help you?`;
   }
 
   // Projects
-  if (q.includes('project') || q.includes('auravision') || q.includes('finsignal') || q.includes('pulsemetrics') || q.includes('synthetix') || q.includes('built')) {
-    if (q.includes('auravision') || q.includes('defect') || q.includes('vision')) {
-      return `**AuraVision** is Krishna's real-time computer vision defect detection system. It employs an optimized YOLOv8 and PyTorch pipeline to classify manufacturing anomalies with **98.4% precision** and **32ms inference latency**, containerized using FastAPI and Docker.`;
-    }
-    if (q.includes('finsignal') || q.includes('market') || q.includes('sentiment')) {
-      return `**FinSignal** is an algorithmic sentiment analysis engine built with fine-tuned FinBERT transformers and spaCy. It processes 1.2M textual financial filings and news daily with an 84.2% directional F1 score.`;
-    }
-    if (q.includes('pulse') || q.includes('churn') || q.includes('retention')) {
-      return `**PulseMetrics** is an enterprise churn intelligence platform using XGBoost and survival analysis over 68 behavioral features, achieving 40% churn reduction and an ROC-AUC of 0.91.`;
-    }
-    if (q.includes('synthetix') || q.includes('diagnostic') || q.includes('workbench')) {
-      return `**Synthetix** is an interactive model diagnostic workbench built in Next.js, D3.js, and WebAssembly, enabling instant client-side slicing of confusion matrices and ROC curves under 15ms.`;
-    }
+  if (q.includes('project') || q.includes('work') || q.includes('spendwise') || q.includes('built')) {
     return `Krishna's featured project is **SpendWise** — an intelligent personal finance operating system built with Python (Flask 3.x), Supabase PostgreSQL (with SQLite fallback), hybrid TF-IDF + Naive Bayes categorization, a Gemini AI assistant, and offline PWA support.\n\nClick **SpendWise** in the Works section to inspect the full case study!`;
   }
 
