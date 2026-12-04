@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/HeroSection';
+import { ContributionsSection } from '@/components/ContributionsSection';
 import { AboutSection } from '@/components/AboutSection';
 import { SkillsMatrix } from '@/components/SkillsMatrix';
 import { ProjectsSection } from '@/components/ProjectsSection';
@@ -53,6 +54,9 @@ export default function Home() {
         <HeroSection
           onOpenAiAssistant={() => setIsAiAssistantOpen(true)}
         />
+
+        {/* Live GitHub Contributions */}
+        <ContributionsSection />
 
         {/* 01 / About Section */}
         <AboutSection />
