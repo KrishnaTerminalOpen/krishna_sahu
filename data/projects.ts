@@ -53,14 +53,14 @@ export const PROJECTS: Project[] = [
     metric: 'Full-Stack · Hybrid ML + Offline PWA',
     spark: [12, 15, 14, 18, 20, 22],
     description:
-      'Full-stack, offline-capable personal finance web app built with Python (Flask), Turso LibSQL/SQLite, hybrid TF-IDF + Naive Bayes categorization, Gemini AI assistant, and OpenAPI 3.0.',
+      'Full-stack, offline-capable personal finance web app built with Python (Flask), Supabase PostgreSQL (with SQLite fallback), hybrid TF-IDF + Naive Bayes categorization, Gemini AI assistant, and OpenAPI 3.0.',
     problem:
       'Personal finance tracking across bank, cash, wallet, and credit accounts often lacks automated expense categorization, offline reliability, group bill splitting, and proactive overspending forecasts in one unified platform.',
     methodology:
-      'Built a multi-tenant Flask 3.x backend with Turso LibSQL / SQLite3, an offline-first PWA service worker sync queue, RFC 6238 TOTP 2FA & CSRF security hardening, Gemini function-calling Q&A + receipt vision OCR, and a pure-Python hybrid TF-IDF Multinomial Naive Bayes categorizer.',
+      'Built a multi-tenant Flask 3.x backend backed by Supabase PostgreSQL (psycopg2 transaction pooler) with local SQLite fallback, persistent connection handling for low-latency queries, an offline-first PWA service worker sync queue, Google OAuth + RFC 6238 TOTP 2FA & CSRF hardening, Gemini function-calling Q&A + receipt vision OCR, and a pure-Python hybrid TF-IDF Multinomial Naive Bayes categorizer.',
     results:
       'Delivered executive net-worth analytics, day-of-week budget forecasting, anomaly detection, Splitwise-style minimum-transaction settlement with UPI deep links, a What-If simulator, and Swagger OpenAPI 3.0 docs—deployed live on Vercel.',
-    tech: ['Python', 'Flask', 'Turso LibSQL', 'SQLite', 'Gemini API', 'Chart.js', 'PWA', 'Docker'],
+    tech: ['Python', 'Flask', 'Supabase', 'PostgreSQL', 'SQLite', 'Gemini API', 'Chart.js', 'PWA', 'Docker'],
     repoUrl: 'https://github.com/KrishnaTerminalOpen/expenditure-tracker-',
     liveUrl: 'https://myspendwise-app.vercel.app',
     image: '/projects/spendwise.jpg',

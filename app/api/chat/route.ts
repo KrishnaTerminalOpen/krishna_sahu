@@ -44,7 +44,7 @@ function answerFromKnowledgeBase(query: string): string | null {
     if (q.includes('synthetix') || q.includes('diagnostic') || q.includes('workbench')) {
       return `**Synthetix** is an interactive model diagnostic workbench built in Next.js, D3.js, and WebAssembly, enabling instant client-side slicing of confusion matrices and ROC curves under 15ms.`;
     }
-    return `Krishna's featured project is **SpendWise** — an intelligent personal finance operating system built with Python (Flask 3.x), Turso LibSQL/SQLite, hybrid TF-IDF + Naive Bayes categorization, a Gemini AI assistant, and offline PWA support.\n\nClick **SpendWise** in the Works section to inspect the full case study!`;
+    return `Krishna's featured project is **SpendWise** — an intelligent personal finance operating system built with Python (Flask 3.x), Supabase PostgreSQL (with SQLite fallback), hybrid TF-IDF + Naive Bayes categorization, a Gemini AI assistant, and offline PWA support.\n\nClick **SpendWise** in the Works section to inspect the full case study!`;
   }
 
   // Availability / Hiring / Internships
