@@ -32,7 +32,7 @@ function answerFromKnowledgeBase(query: string): string | null {
 
   // Projects
   if (q.includes('project') || q.includes('work') || q.includes('spendwise') || q.includes('built')) {
-    return `Krishna's featured project is **SpendWise** — an intelligent personal finance operating system built with Python (Flask 3.x), Supabase PostgreSQL (with SQLite fallback), hybrid TF-IDF + Naive Bayes categorization, a Gemini AI assistant, and offline PWA support.\n\nClick **SpendWise** in the Works section to inspect the full case study!`;
+    return `Krishna's featured project is **SpendWise** — an intelligent personal finance operating system built with Python (Flask 3.x), Supabase PostgreSQL, hybrid TF-IDF + Naive Bayes categorization, a Gemini AI assistant, and offline PWA support.\n\nClick **SpendWise** in the Works section to inspect the full case study!`;
   }
 
   // Availability / Hiring / Internships

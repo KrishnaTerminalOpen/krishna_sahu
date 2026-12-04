@@ -24,7 +24,7 @@
       "name": "SpendWise",
       "category": "Web Development",
       "metric": "Full-Stack · Hybrid ML + Offline PWA",
-      "summary": "Full-stack, offline-capable personal finance web app built with Python (Flask), Supabase PostgreSQL (with SQLite fallback), hybrid TF-IDF + Naive Bayes categorization, Gemini AI assistant, and OpenAPI 3.0."
+      "summary": "Full-stack, offline-capable personal finance web app built with Python (Flask), Supabase PostgreSQL, hybrid TF-IDF + Naive Bayes categorization, Gemini AI assistant, and OpenAPI 3.0."
     }
   ],
   "experience": [
