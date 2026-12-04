@@ -117,7 +117,6 @@ export const PORTFOLIO_CONTENT = {
       { name: "C++", category: "Languages", context: "Algorithm optimization and performance foundations" },
       { name: "PyTorch", category: "ML/AI", context: "Custom neural backbones and fine-tuning pipelines" },
       { name: "Scikit-learn", category: "ML/AI", context: "Ensemble trees, cross-validation, and feature scaling" },
-      { name: "YOLOv8 / OpenCV", category: "ML/AI", context: "Real-time edge defect detection pipelines" },
       { name: "Hugging Face", category: "ML/AI", context: "Fine-tuning domain-specific transformer models" },
       { name: "Pandas & NumPy", category: "Analytics", context: "Vectorized wrangling and numerical profiling" },
       { name: "Tableau", category: "Analytics", context: "Executive retention tracking and cohort dashboards" },
