@@ -42,7 +42,7 @@ function answerFromKnowledgeBase(query: string): string | null {
 
   // Skills / Tech stack
   if (q.includes('skill') || q.includes('tech') || q.includes('stack') || q.includes('python') || q.includes('pytorch') || q.includes('language') || q.includes('tools')) {
-    return `Krishna's technical stack spans:\n\n• **Core Languages**: Python, SQL (PostgreSQL), TypeScript, C++, R\n• **Machine Learning**: PyTorch, Scikit-learn, XGBoost, Hugging Face Transformers, OpenCV/YOLO, TensorRT\n• **Data Analytics**: Pandas, NumPy, Tableau, Power BI, Statistical Modeling\n• **Web & Cloud**: Next.js, FastAPI, Docker, Git, Linux, Supabase\n\nExplore the interactive Skills Matrix on the page for context on each tool!`;
+    return `Krishna's technical stack spans:\n\n• **Core Languages**: Python, SQL (PostgreSQL), TypeScript, C++, R\n• **Machine Learning**: PyTorch, Scikit-learn, Hugging Face Transformers, OpenCV/YOLO, TensorRT\n• **Data Analytics**: Pandas, NumPy, Tableau, Power BI, Statistical Modeling\n• **Web & Cloud**: Next.js, FastAPI, Docker, Git, Linux, Supabase\n\nExplore the interactive Skills Matrix on the page for context on each tool!`;
   }
 
   // Experience / Background
