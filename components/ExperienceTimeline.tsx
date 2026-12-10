@@ -21,6 +21,7 @@ export function ExperienceTimeline() {
       <SectionHeader
         number={education.sectionNumber}
         title={education.sectionTitle}
+        labelClassName="text-lg sm:text-xl"
       />
 
       <div ref={containerRef} className="relative pl-6 sm:pl-8 space-y-10">
