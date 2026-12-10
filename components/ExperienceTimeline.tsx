@@ -17,7 +17,7 @@ export function ExperienceTimeline() {
   const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
   return (
-    <section id="education" className="py-20 border-b border-border scroll-mt-20">
+    <section id="education" className="pt-14 sm:pt-16 pb-20 border-b border-border scroll-mt-20">
       <SectionHeader
         number={education.sectionNumber}
         title={education.sectionTitle}

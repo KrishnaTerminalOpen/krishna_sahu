@@ -64,7 +64,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="pt-14 sm:pt-16 pb-16 sm:pb-20 border-b border-border scroll-mt-20"
+      className="pt-14 sm:pt-16 pb-10 sm:pb-12 border-b border-border scroll-mt-20"
     >
       <SectionHeader
         number={projects.sectionNumber}
