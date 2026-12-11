@@ -9,7 +9,7 @@ export function CertificationsSection() {
   const { certifications } = PORTFOLIO_CONTENT;
 
   return (
-    <section id="certifications" className="pt-14 sm:pt-16 pb-20 border-b border-border scroll-mt-20">
+    <section id="certifications" className="pt-14 sm:pt-16 pb-10 sm:pb-12 border-b border-border scroll-mt-20">
       <SectionHeader
         number={certifications.sectionNumber}
         title={certifications.sectionTitle}

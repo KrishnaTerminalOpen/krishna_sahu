@@ -49,10 +49,11 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
   };
 
   return (
-    <section id="contact" className="py-20 border-b border-border scroll-mt-20">
+    <section id="contact" className="pt-14 sm:pt-16 pb-20 border-b border-border scroll-mt-20">
       <SectionHeader
         number={contact.sectionNumber}
         title={contact.sectionTitle}
+        labelClassName="text-lg sm:text-xl"
       />
 
       <div className="max-w-2xl space-y-6">
